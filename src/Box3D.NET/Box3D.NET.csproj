@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <PackageId>Box3D.NET</PackageId>
+    <Description>Box3D.NET - a port of Box3D, a 3D physics engine for games, .NET C#</Description>
+    <Version>0.1</Version>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageTags>game csharp physics game-development collision physics-engine collision-detection box3d physics-simulation physics-3d 3d</PackageTags>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <WarningsAsErrors>$(WarningsAsErrors);CS9191</WarningsAsErrors>
+    <DefineConstants>$(DefineConstants);ENABLED</DefineConstants>
+    <NoWarn>$(NoWarn);CS0169;CS0649;CS0162;CS0164;CS0219;CS0168;CS1591</NoWarn>
+  </PropertyGroup>
+
+</Project>

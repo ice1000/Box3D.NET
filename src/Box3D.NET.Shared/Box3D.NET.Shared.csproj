@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <PackageId>Box3D.NET.Shared</PackageId>
+    <Description>Box3D.NET.Shared - test scenes shared by the Box3D.NET tests</Description>
+    <Version>0.1</Version>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <WarningsAsErrors>$(WarningsAsErrors);CS9191</WarningsAsErrors>
+    <DefineConstants>$(DefineConstants);ENABLED</DefineConstants>
+    <NoWarn>$(NoWarn);CS0169;CS0649;CS0162;CS0164;CS0219;CS0168;CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Box3D.NET\Box3D.NET.csproj"/>
+  </ItemGroup>
+
+</Project>

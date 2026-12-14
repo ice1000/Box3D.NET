@@ -1,0 +1,80 @@
+﻿// SPDX-FileCopyrightText: 2023 Erin Catto
+// SPDX-FileCopyrightText: 2025 Ikpil Choi(ikpil@naver.com)
+// SPDX-License-Identifier: MIT
+
+using System;
+using System.Buffers.Binary;
+using System.Diagnostics;
+using System.Threading;
+
+namespace Box3D.NET
+{
+    public static class B3Timers
+    {
+        private static readonly double s_invFrequency = 1000000000UL / (double)Stopwatch.Frequency; // counter to nano
+
+        /// <summary>
+        /// Get the absolute number of system ticks. The value is platform specific.
+        /// </summary>
+        public static ulong b3GetTicks()
+        {
+            long counter = Stopwatch.GetTimestamp();
+            return (ulong)(counter * s_invFrequency);
+        }
+
+        /// <summary>
+        /// Get the milliseconds passed from an initial tick value.
+        /// </summary>
+        public static float b3GetMilliseconds(ulong ticks)
+        {
+            ulong ticksNow = b3GetTicks();
+            return (ticksNow - ticks) / (float)1000000;
+        }
+
+        /// <summary>
+        /// Get the milliseconds passed from an initial tick value. Resets the passed in
+        /// value to the current tick value.
+        /// </summary>
+        public static float b3GetMillisecondsAndReset(ref ulong ticks)
+        {
+            ulong ticksNow = b3GetTicks();
+            float ms = (ticksNow - ticks) / (float)1000000;
+            ticks = ticksNow;
+            return ms;
+        }
+
+        /// <summary>
+        /// Yield to be used in a busy loop.
+        /// </summary>
+        public static void b3Yield()
+        {
+            Thread.Yield();
+        }
+
+        /// <summary>
+        /// djb2 hash
+        /// https://en.wikipedia.org/wiki/List_of_hash_functions
+        /// </summary>
+        public static uint b3Hash(uint hash, ReadOnlySpan<byte> data, int count)
+        {
+            uint result = hash;
+            int i = 0;
+
+            while (i + 8 <= count)
+            {
+                ulong word = BinaryPrimitives.ReadUInt64LittleEndian(data.Slice(i));
+                result = (result << 5) + result + (uint)word;
+                result = (result << 5) + result + (uint)(word >> 32);
+                i += 8;
+            }
+
+            while (i < count)
+            {
+                result = (result << 5) + result + data[i];
+                i++;
+            }
+
+            return result;
+        }
+    }
+}
