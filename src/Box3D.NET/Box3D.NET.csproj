@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <PackageId>Box3D.NET</PackageId>
+    <PackageId>Box3D.NET.Port</PackageId>
     <Description>Box3D.NET - a port of Box3D, a 3D physics engine for games, .NET C#</Description>
     <Version>0.1</Version>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
